@@ -129,6 +129,26 @@ h2::after{content:"";flex:1;height:1px;background:var(--rule)}
 .compact .when{font-family:var(--f-mono);font-size:0.74rem;color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
 .people{max-width:68ch;margin:0;color:var(--muted)}
 .people span{color:var(--ink)}
+/* Career path: compact rows with logo chips (white chip so logos read in dark mode too) */
+.career{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.career li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
+.career li:first-child{border-top:0;padding-top:0}
+.lg{width:44px;height:44px;border-radius:9px;background:#fff;border:1px solid var(--rule);display:grid;place-items:center;overflow:hidden;font-family:var(--f-display);font-weight:700;font-size:0.8rem;color:#18181a}
+.lg img{max-width:34px;max-height:28px;display:block}
+.lg img.fill{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
+.lg.stealth{background:#18181a;color:#fff;border-color:#18181a}
+.career .t{font-family:var(--f-display);font-weight:600;font-size:0.98rem;line-height:1.3}
+.career .t span{font-weight:400;color:var(--muted)}
+.career .m{font-family:var(--f-display);font-size:0.82rem;color:var(--muted);line-height:1.35}
+.career .m a{font-weight:500}
+.career .collab{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.career .collab img{height:16px;width:auto;background:#fff;border-radius:3px;padding:1px 3px}
+.career .when{font-family:var(--f-mono);font-size:0.76rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start;padding-top:3px}
+@media (max-width:480px){.career li{grid-template-columns:36px minmax(0,1fr);align-items:start;row-gap:2px}.lg{width:36px;height:36px}.lg img{max-width:28px}.career .when{grid-column:2;padding-top:0}}
+/* Small looping clips under a paper row */
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;max-width:560px}
+.clips video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px;background:var(--accent-soft)}
+@media (max-width:480px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-family:var(--f-mono);font-size:0.72rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
 
@@ -159,6 +179,20 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-f
     <section class="intro" aria-label="About">
       <p>I work where simulation research meets real products. My first company was WellDone Games, a small mobile game studio. After that I spent four years shipping real-time rendering for DCS World, a flight simulator played by hundreds of thousands of people, and then did my PhD research at KIT on neural rendering (thesis defense still ahead), where my work earned a Best Paper Honorable Mention at Eurographics 2025.</p>
       <p>Since then I've worked on generative video and world models at Meta Reality Labs and Stability AI, and founded Acc3D, which turned my rendering research into a product for the gaming industry. I'm excited about simulating worlds, both for entertainment, games and video, and for training robots. What drives me is real impact: models that leave the paper, run in real time and get used.</p>
+    </section>
+
+    <section aria-labelledby="h-career">
+      <h2 id="h-career">Career path</h2>
+      <ol class="career">
+        <li><span class="lg stealth" aria-hidden="true">S</span><div><div class="t">Stealth startup <span>· Physical AI &amp; World Models</span></div></div><span class="when">2026–</span></li>
+        <li><span class="lg"><img src="images/logos/stability.svg" alt="Stability AI"></span><div><div class="t">Stability AI <span>· Research Scientist Intern, World Models</span></div><div class="m">SemanTok: semantic video tokens for autoregressive generation</div></div><span class="when">2026</span></li>
+        <li><span class="lg"><img src="images/logos/meta.svg" alt="Meta"></span><div><div class="t">Meta Reality Labs <span>· Research Scientist Intern, World Models</span></div><div class="m">Redmond, USA. Neural rendering and world models; Tabula Rasa (SIGGRAPH Asia 2026)</div></div><span class="when">2025–26</span></li>
+        <li><span class="lg"><img src="images/acc3d.png" alt="Acc3D"></span><div><div class="t">Acc3D <span>· Founder &amp; CEO</span></div><div class="m">Verified, LLM-driven GPU shader optimization for game engines</div></div><span class="when">2025</span></li>
+        <li><span class="lg"><img src="images/logos/kit.svg" alt="Karlsruhe Institute of Technology"></span><div><div class="t">Karlsruhe Institute of Technology <span>· PhD, Computer Graphics</span></div><div class="m">Prof. Carsten Dachsbacher · Neural real-time rendering · <span class="collab">PhD collaboration with <img src="images/logos/intel.svg" alt="Intel"></span></div></div><span class="when">2022–26</span></li>
+        <li><span class="lg" aria-hidden="true">MSU</span><div><div class="t">MSU Graphics &amp; Media Lab <span>· Researcher</span></div><div class="m">Real-time path guiding (Eurographics 2022), neural graphics</div></div><span class="when">2021–22</span></li>
+        <li><span class="lg"><img class="fill" src="images/logos/eagle-dynamics.jpg" alt="Eagle Dynamics"></span><div><div class="t">Eagle Dynamics <span>· Senior R&amp;D Graphics Engineer</span></div><div class="m">DCS World flight simulator: neural real-time GI, volumetrics, VFX · <a href="https://youtu.be/OA49DDZ13LA?t=98">Video</a> · <a href="https://store.steampowered.com/app/223750/DCS_World_Steam_Edition/">Steam</a></div></div><span class="when">2018–22</span></li>
+        <li><span class="lg" aria-hidden="true">WD</span><div><div class="t">WellDone Games <span>· Founder &amp; CTO</span></div><div class="m">Mobile game studio; shipped Hungry Jump on Android · <a href="https://www.youtube.com/watch?v=b2wEjzxaLWk">Video</a></div></div><span class="when">2015–17</span></li>
+      </ol>
     </section>
 
     <section aria-labelledby="h-featured">
@@ -215,7 +249,14 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-f
           <div>
             <h4>Tabula Rasa: Monte Carlo Estimation of Unit-Variance Noise with Controlled Spatio-Temporal Correlation</h4>
             <p class="meta">T. Ritschel, Y. Zhou, N. Milef, <span class="me">M. Dereviannykh</span>, C. Liu, C. Hery, C. Marshall · SIGGRAPH Asia 2026 · Meta</p>
-            <div class="lk"><a href="https://arxiv.org/abs/2610.11653">Paper</a><span style="color:var(--muted)">Project page (to appear)</span></div>
+            <p>Unit-variance noise with controlled spatio-temporal correlation, for consistent noise textures, stylization and video diffusion sampling.</p>
+            <div class="clips">
+              <video src="videos/tabula-basketball.mp4" poster="videos/tabula-basketball.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: basketball"></video>
+              <video src="videos/tabula-teacups.mp4" poster="videos/tabula-teacups.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: teacups"></video>
+              <video src="videos/tabula-lightfield.mp4" poster="videos/tabula-lightfield.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: glass spheres"></video>
+              <video src="videos/tabula-greenhouse.mp4" poster="videos/tabula-greenhouse.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: greenhouse"></video>
+            </div>
+            <div class="lk"><a href="https://arxiv.org/abs/2610.11653">Paper</a><a href="https://1drv.ms/u/c/129f0b40f50012bb/IQB5BnMNSj-vTbb22vKYPtOvATPsBisBWcDquQTQzKATayo">Slides</a><span style="color:var(--muted)">Project page (to appear)</span></div>
           </div>
           <figure class="thumb"><img src="images/tabula-rasa.jpg" data-fallback="https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72v8j-VUMQOL8BAx0aduGQ34nH0eSkDKVJMJGBnOcpLpCarGqR1f_ZLFedlssLTgjOEXLvQrmVdBxiV1I3BUlCTuP5-XRrY4eocbGDwhiBgoNbS_reBmLZmg3_36ebnrvBlSZcpezNCJEh_5A7WAd85Nezcpm5f-1iWqub7kI9BE1pHwa8n0BuGISACKkCAxzbndPGOjdqy9GwGcvH8JrEqYMLl-Yto8OYf-VksLfDA=w1280" alt="Tabula Rasa teaser" loading="lazy"></figure>
         </div>
@@ -281,20 +322,6 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-f
       </div>
     </section>
 
-    <section aria-labelledby="h-exp">
-      <h2 id="h-exp">Experience</h2>
-      <div class="list">
-        <div class="row"><span class="when">2026–</span><div><h4>Physical AI &amp; World Models</h4><p class="meta">Stealth</p></div></div>
-        <div class="row"><span class="when">2026</span><div><h4>Research Scientist, World Models · Stability AI</h4><p class="meta">Internship. Neural Rendering and World Models</p></div></div>
-        <div class="row"><span class="when">2025</span><div><h4>Founder &amp; CEO, Acc3D<img src="images/acc3d.png" alt="Acc3D logo" class="logo"></h4><p class="meta">Turned RenderOpt research into a product: automatic, verified GPU shader optimization for game engines and 3D content pipelines</p></div></div>
-        <div class="row"><span class="when">2025–26</span><div><h4>Research Scientist, World Models · Meta Reality Labs</h4><p class="meta">Internship, Redmond, USA. Neural Rendering and World Models</p></div></div>
-        <div class="row"><span class="when">2022–26</span><div><h4>PhD Researcher · Karlsruhe Institute of Technology</h4><p class="meta">Computer Graphics group, Prof. Carsten Dachsbacher. Thesis defense pending. Supervised student projects; designed exam sections for Computergrafik.</p></div></div>
-        <div class="row"><span class="when">2021–22</span><div><h4>Researcher · MSU Graphics &amp; Media Lab</h4><p class="meta">Real-time global illumination and neural graphics</p></div></div>
-        <div class="row media"><span class="when">2018–22</span><div><h4>Senior R&amp;D Graphics Engineer · Eagle Dynamics</h4><p class="meta">DCS World flight simulator. Neural real-time GI with 0.1 ms updates, PBR volumetrics, VFX and particle editor, engine profiling with Nsight and VTune</p><div class="lk"><a href="https://youtu.be/OA49DDZ13LA?t=98">Video</a><a href="https://store.steampowered.com/app/223750/DCS_World_Steam_Edition/">Steam</a></div></div><figure class="thumb"><img src="images/dcs-world.jpg" data-fallback="https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72vxxHtoF-v6c8sGgE63XAVwc_HmvCDKakrhoYzfXSHTm2EWEpXYafkSfrpi5aexuZPIpIRr2G_sI9rAjpjcJTr-ReHWe6-qNz2pEJFLOh0V5C6u8pZEplWKSzCr1usaQhmlCPm37PZT-UnEbGXzn8a9vl87Nn76lxUGCtOkADSW1lYPSB1KORnKK12aOQ70VSjxrpnlSzT1FEu7cpgYBLwiQ0_pVYJ6auufZq0DbYE=w1280" alt="DCS World visual effects" loading="lazy"></figure></div>
-        <div class="row media"><span class="when">2015–17</span><div><h4>Founder &amp; CTO · WellDone Games</h4><p class="meta">Independent mobile game studio. Shipped Hungry Jump on Android: 100 levels, AI-driven creatures, data pipeline over 1M+ logic cells</p><div class="lk"><a href="https://www.youtube.com/watch?v=b2wEjzxaLWk">Video</a></div></div><figure class="thumb"><img src="images/hungry-jump.jpg" data-fallback="https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72t8GfHvU2AXEWYe5-Id2d3yd3mk9pTrH6hZVJTiWUzYZBssLBzXyBmS9RuJvmiM7Q9weuEhvqkPiJnUU9EPopdfROToD2H8WEWO1XkkhT5iZ7GItDo7F-3o_2jQyhNat81LcEyhQQudmTijDly_K7HLjSjSR7Hb2IGIk1AlO9jDbaP2uXEzGh1U8ZJ8CkHu1OW27mjN-xx4wBp2zhCFwE63hNZ9OGujWOR1Dd-I9iw=w1280" alt="Hungry Jump gameplay" loading="lazy"></figure></div>
-      </div>
-    </section>
-
     <section class="two" aria-label="Recognition and talks">
       <div>
         <h2>Recognition</h2>
@@ -337,5 +364,16 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-f
 })();
 </script>
 
+<script>
+(function(){
+  // Lazy clips: load and play only while on screen; respect reduced motion (poster stays).
+  var vids=document.querySelectorAll('video[preload="none"]');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target; if(e.isIntersecting){var p=v.play(); if(p&&p.catch)p.catch(function(){});} else v.pause();
+  });},{rootMargin:'100px'});
+  vids.forEach(function(v){io.observe(v);});
+})();
+</script>
 </body>
 </html>

@@ -71,6 +71,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius
 .clipbox .axis{position:absolute;top:-20px;left:-40px;width:36px;text-align:right;font-family:var(--f-display);font-size:0.62rem;line-height:1.1;color:var(--muted)}
 .clipbox .rl{position:absolute;right:calc(100% + 5px);transform:translateY(-50%);text-align:right;font-family:var(--f-mono);font-size:0.68rem;font-weight:600;white-space:nowrap}
 .clipfig figcaption{font-family:var(--f-display);font-size:0.8rem;color:var(--muted);margin-top:8px;max-width:60ch}
+.thumb.wide{aspect-ratio:auto;background:none;border:0;border-radius:0}
+.thumb.wide video{width:100%;height:auto;display:block;border-radius:4px}
+.thumb.wide figcaption{font-family:var(--f-display);font-size:0.74rem;color:var(--muted);margin-top:4px}
 .feature .thumb{aspect-ratio:auto}
 .feature .thumb img{height:auto}
 h1{font-family:var(--f-display);font-weight:700;font-size:var(--step-3);line-height:1.05;letter-spacing:-0.02em;margin:0;text-wrap:balance}
@@ -258,7 +261,7 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-f
             </div>
             <div class="lk"><a href="https://arxiv.org/abs/2610.11653">Paper</a><a href="https://1drv.ms/u/c/129f0b40f50012bb/IQB5BnMNSj-vTbb22vKYPtOvATPsBisBWcDquQTQzKATayo">Slides</a><span style="color:var(--muted)">Project page (to appear)</span></div>
           </div>
-          <figure class="thumb"><img src="images/tabula-rasa.jpg" data-fallback="https://lh7-us.googleusercontent.com/sitesv-images-rt/AMxu72v8j-VUMQOL8BAx0aduGQ34nH0eSkDKVJMJGBnOcpLpCarGqR1f_ZLFedlssLTgjOEXLvQrmVdBxiV1I3BUlCTuP5-XRrY4eocbGDwhiBgoNbS_reBmLZmg3_36ebnrvBlSZcpezNCJEh_5A7WAd85Nezcpm5f-1iWqub7kI9BE1pHwa8n0BuGISACKkCAxzbndPGOjdqy9GwGcvH8JrEqYMLl-Yto8OYf-VksLfDA=w1280" alt="Tabula Rasa teaser" loading="lazy"></figure>
+          <figure class="thumb wide"><video src="videos/tabula-balls.mp4" poster="videos/tabula-balls.jpg" muted loop playsinline preload="none" aria-label="Tabula Rasa noise (left) and the video generated from it (right)"></video><figcaption>Noise → generated video</figcaption></figure>
         </div>
         <div class="row media">
           <span class="when">2026</span>

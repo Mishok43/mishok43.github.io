@@ -71,7 +71,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius
 .clipbox .axis{position:absolute;top:-20px;left:-40px;width:36px;text-align:right;font-family:var(--f-display);font-size:0.62rem;line-height:1.1;color:var(--muted)}
 .clipbox .rl{position:absolute;right:calc(100% + 5px);transform:translateY(-50%);text-align:right;font-family:var(--f-mono);font-size:0.68rem;font-weight:600;white-space:nowrap}
 .clipfig figcaption{font-family:var(--f-display);font-size:0.8rem;color:var(--muted);margin-top:8px;max-width:60ch}
-.thumb.wide{aspect-ratio:auto;background:none;border:0;border-radius:0}
+.thumb.wide{aspect-ratio:auto;max-width:190px;background:none;border:0;border-radius:0}
 .thumb.wide video{width:100%;height:auto;display:block;border-radius:4px}
 .thumb.wide figcaption{font-family:var(--f-display);font-size:0.74rem;color:var(--muted);margin-top:4px}
 .feature .thumb{aspect-ratio:auto}
@@ -148,10 +148,6 @@ h2::after{content:"";flex:1;height:1px;background:var(--rule)}
 .career .collab img{height:16px;width:auto;background:#fff;border-radius:3px;padding:1px 3px}
 .career .when{font-family:var(--f-mono);font-size:0.76rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start;padding-top:3px}
 @media (max-width:480px){.career li{grid-template-columns:36px minmax(0,1fr);align-items:start;row-gap:2px}.lg{width:36px;height:36px}.lg img{max-width:28px}.career .when{grid-column:2;padding-top:0}}
-/* Small looping clips under a paper row */
-.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;max-width:560px}
-.clips video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:4px;background:var(--accent-soft)}
-@media (max-width:480px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-family:var(--f-mono);font-size:0.72rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </style>
 
@@ -253,15 +249,9 @@ footer{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;font-f
             <h4>Tabula Rasa: Monte Carlo Estimation of Unit-Variance Noise with Controlled Spatio-Temporal Correlation</h4>
             <p class="meta">T. Ritschel, Y. Zhou, N. Milef, <span class="me">M. Dereviannykh</span>, C. Liu, C. Hery, C. Marshall · SIGGRAPH Asia 2026 · Meta</p>
             <p>Unit-variance noise with controlled spatio-temporal correlation, for consistent noise textures, stylization and video diffusion sampling.</p>
-            <div class="clips">
-              <video src="videos/tabula-basketball.mp4" poster="videos/tabula-basketball.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: basketball"></video>
-              <video src="videos/tabula-teacups.mp4" poster="videos/tabula-teacups.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: teacups"></video>
-              <video src="videos/tabula-lightfield.mp4" poster="videos/tabula-lightfield.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: glass spheres"></video>
-              <video src="videos/tabula-greenhouse.mp4" poster="videos/tabula-greenhouse.jpg" muted loop playsinline preload="none" aria-label="Video diffusion sample with Tabula Rasa noise: greenhouse"></video>
-            </div>
             <div class="lk"><a href="https://arxiv.org/abs/2610.11653">Paper</a><a href="https://1drv.ms/u/c/129f0b40f50012bb/IQB5BnMNSj-vTbb22vKYPtOvATPsBisBWcDquQTQzKATayo">Slides</a><span style="color:var(--muted)">Project page (to appear)</span></div>
           </div>
-          <figure class="thumb wide"><video src="videos/tabula-balls.mp4" poster="videos/tabula-balls.jpg" muted loop playsinline preload="none" aria-label="Tabula Rasa noise (left) and the video generated from it (right)"></video><figcaption>Noise → generated video</figcaption></figure>
+          <figure class="thumb wide"><video src="videos/tabula-balls.mp4" poster="videos/tabula-balls.jpg" muted loop playsinline preload="none" aria-label="Tabula Rasa noise (left) and the video generated from it (right)"></video><figcaption>Noise (top) → generated video</figcaption></figure>
         </div>
         <div class="row media">
           <span class="when">2026</span>
